@@ -118,14 +118,6 @@ async function upsertUser(data: {
     return prisma.user.create({ data })
 }
 
-declare global {
-    namespace Express {
-        interface Request {
-            userId?: string
-        }
-    }
-}
-
 export function requireAuth(req: Request, res: Response, next: NextFunction) {
     const token = req.cookies?.[SESSION_COOKIE]
     if (!token) return res.status(401).json({ error: "Not auntificated" })

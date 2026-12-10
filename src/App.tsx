@@ -1,4 +1,4 @@
-import { useState, useMemo } from 'react'
+import { useState, useMemo, useEffect } from 'react'
 import useFavicon from './hooks/useFavicon'
 import useElementHeight from './hooks/useElementHeight'
 import useToast from './hooks/useToast'
@@ -17,6 +17,7 @@ import ConfirmClearModal from './components/ConfirmClearModal'
 import SignInButton from './components/SignInButton'
 
 import { getRandomGreeting } from './utils/greetings'
+import { fetchChats } from './utils/chatApi'
 
 import './App.css'
 import './components/styles/shared.css'
@@ -41,6 +42,24 @@ function App() {
     setActiveChatId,
     onMessageSent: clearDraft,
   })
+  
+  useEffect(() => {
+    if (!user) return
+    let cancelled = false
+
+    fetchChats()
+      .then((loaded) => {
+        if (cancelled) return
+        // Local chats (sent while loading was in progress) remain at the top
+        setChats((prev) => {
+          const localIds = new Set(prev.map((c) => c.id))
+          return [...prev, ...loaded.filter((c) => !localIds.has(c.id))]
+        })
+      })
+      .catch((e) => console.error(e))
+
+    return () => { cancelled = true }
+  }, [user?.id])
 
   const { chatsWithTitles } = useChatTitles(chats, setChats, typingChatIds)
 
@@ -89,7 +108,7 @@ function App() {
   function openAuth() {
     setIsAuthOpen(true)
   }
-  
+
   return (
     <div className="app-shell">
       <Sidebar 

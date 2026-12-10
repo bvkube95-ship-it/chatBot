@@ -2,6 +2,15 @@ import type { ChatSession } from '../types'
 
 export const FAILED_TITLE = 'No response'
 
+export async function saveChatTitle(chatId: string, title: string) {
+    await fetch(`/api/chats/${chatId}`, {
+        method: 'PATCH',
+        credentials: 'include',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ title }),
+    }).catch(() => {})
+}
+
 export function fallbackTitle(message: string): string {
     const text = message.trim().replace(/\s+/g, ' ')
     return text.length > 50 

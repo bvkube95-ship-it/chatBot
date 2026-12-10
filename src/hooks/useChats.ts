@@ -113,7 +113,7 @@ function useChats({ activeChatId, setActiveChatId, onMessageSent }: UseChatsOpti
     }
 
     try {
-      await streamBotReply(trimmed, controller.signal, (fullText) => {
+      await streamBotReply(chatId, trimmed, controller.signal, (fullText) => {
         reply.text = fullText
         showReply()
       })

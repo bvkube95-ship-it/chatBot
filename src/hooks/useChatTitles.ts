@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react'
 import type { Dispatch, SetStateAction } from 'react'
 import type { ChatSession } from '../types'
-import { getDisplayTitle, getTitleSource, requestChatTitle } from '../utils/chatTitle'
+import { getDisplayTitle, getTitleSource, requestChatTitle, saveChatTitle } from '../utils/chatTitle'
 
 // Fetches chat headers and returns a list of chats with prepared titles for the sidebar
 function useChatTitles(
@@ -28,6 +28,7 @@ function useChatTitles(
           setChats((prev) => 
             prev.map((c) => (c.id === chat.id ? { ...c, title } : c))
           )
+          saveChatTitle(chat.id, title)
         })
       }
     }, [chats])

@@ -1,8 +1,18 @@
+import type { ChatSession } from "../types"
+
+export async function fetchChats(): Promise<ChatSession[]> {
+  const res = await fetch('/api/chats', { credentials: 'include' })
+  if (!res.ok) throw new Error('Failed to load chats')
+  const data = await res.json()
+  return data.chats
+}
+
 export function isAbortError(error: unknown): boolean {
     return error instanceof Error && error.name === 'AbortError'
 }
 
 export async function streamBotReply(
+    chatId: string,
     message: string,
     signal: AbortSignal,
     onText: (text: string) => void
@@ -12,7 +22,7 @@ export async function streamBotReply(
             headers: {
               'Content-Type': 'application/json',
             },
-            body: JSON.stringify({ message }),
+            body: JSON.stringify({ chatId, message }),
             signal: signal,
           })
     
