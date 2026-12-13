@@ -171,6 +171,9 @@ body.sidebar-resizing .sidebar-slot {
 
     scrollbar-width: thin;
     scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
+
+    margin-right: calc(var(--sidebar-pad) * -1 + 4px);
+    padding-right: calc(var(--sidebar-pad) - 4px);
 }
 
 .chat-list::-webkit-scrollbar {
@@ -242,15 +245,27 @@ body.sidebar-resizing .sidebar-slot {
     position: relative;
 }
 
+.sidebar-footer::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: calc(100% + 1px);
+    height: 28px;
+    pointer-events: none;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.55), transparent);
+}
+
 .account-btn {
     position: relative;
     display: flex;
     align-items: center;
     gap: 10px;
-    width: 100%;
+    width: fit-content;
+    max-width: 100%;   
 
     height: var(--btn-size);
-    padding: 0 calc((var(--btn-size) - var(--account-icon-size)) / 2);
+    padding: 0 12px 0 calc((var(--btn-size) - var(--account-icon-size)) / 2);
     box-sizing: border-box;
 
     background: transparent;
@@ -329,6 +344,7 @@ body.sidebar-resizing {
 
 .sidebar.collapsed:not(.visible) .new-chat-btn,
 .sidebar.collapsed:not(.visible) .account-btn {
+    padding-right: calc((var(--btn-size) - var(--account-icon-size)) / 2);
     width: var(--btn-size);
     flex-grow: 0;
 }
