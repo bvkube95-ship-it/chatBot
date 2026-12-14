@@ -186,12 +186,37 @@ body.sidebar-resizing .sidebar-slot {
 }
 
 .chats-span {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    align-self: flex-start;
+    margin: 15px 0 4px 1px;      /* 1px + padding 4px = прежние 5px от края */
+    padding: 2px 4px;
+
+    background: transparent;
+    border: none;
+    border-radius: 6px;
     color: rgb(138, 138, 138);
+    font-family: inherit;
     font-size: 13px;
-    margin-top: 15px;
-    margin-bottom: 4px;
-    margin-left: 5px;
     white-space: nowrap;
+    cursor: pointer;
+
+    transition: color 0.1s ease;
+}
+
+.chats-span:hover {
+    color: rgb(200, 200, 200);
+}
+
+.section-chevron {
+    font-size: 12px;
+    flex-shrink: 0;
+    transition: transform 0.15s ease;
+}
+
+.chats-span[aria-expanded="false"] .section-chevron {
+    transform: rotate(-90deg);
 }
 
 .chat-list-item {

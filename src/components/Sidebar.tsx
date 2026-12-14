@@ -1,8 +1,8 @@
 import { useState, useRef, useCallback, useEffect } from 'react'
 import type { ChatSession } from '../types'
 import type { User } from "../utils/authApi"
-import { IonIcon } from '@ionic/react'
-import { chatbubbleOutline, personCircleOutline, logOutOutline } from 'ionicons/icons'
+import { IonIcon, IonMenu } from '@ionic/react'
+import { chatbubbleOutline, personCircleOutline, logOutOutline, chevronDownOutline } from 'ionicons/icons'
 import sidebarIcon from "../assets/sidebar-icon.png"
 import logoIcon from "../assets/logo-white.png"
 import newChat from "../assets/new-chat.png"
@@ -34,6 +34,7 @@ function Sidebar({
   const [isPhantomVisible, setIsPhantomVisible] = useState(false)
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const [failedAvatar, setFailedAvatar] = useState<string | null>(null)
+  const [isChatsOpen, setIsChatsOpen] = useState(true)
   const footerRef = useRef<HTMLDivElement>(null)
 
   const sidebarRef = useRef<HTMLDivElement>(null)
@@ -215,8 +216,15 @@ function Sidebar({
             <img src={newChat} className="new-chat-icon" />
             <span className="new-chat-label">New chat</span>
           </button>
-          <span className="chats-span">Chats and tasks</span>
-          {chats.map((chat) => (
+          <button 
+            className="chats-span"
+            onClick={() => setIsChatsOpen((prev) => !prev)}
+            aria-expanded={isChatsOpen}
+          >
+            Chats and tasks
+            <IonIcon icon={chevronDownOutline} className="section-chevron"/>
+          </button>
+          {isChatsOpen && chats.map((chat) => (
             <button
               key={chat.id}
               className={`chat-list-item ${chat.id === activeChatId ? 'active' : ''}`}
@@ -264,6 +272,7 @@ function Sidebar({
             <span className="account-label">
               {isAuthLoading ? '' : user ? (user.name ?? user.email) : 'Sign in'}
             </span>
+            {user && <IonIcon icon={chevronDownOutline} className="account-chevron" />}
           </button>
         </div>
         {!isCollapsed && (
