@@ -15,6 +15,7 @@ import Toast from './components/Toast'
 import AuthModal from './components/AuthModal'
 import ConfirmClearModal from './components/ConfirmClearModal'
 import SignInButton from './components/SignInButton'
+import ConfirmLogoutModal from './components/confirmLogoutModal'
 
 import { getRandomGreeting } from './utils/greetings'
 import { fetchChats } from './utils/chatApi'
@@ -26,6 +27,7 @@ function App() {
   const [isClearConfirmOpen, setIsClearConfirmOpen] = useState(false)
   const [activeChatId, setActiveChatId] = useState<string | null>(null)
   const [isAuthOpen, setIsAuthOpen] = useState(false)
+  const [isLogoutConfirmOpen, setIsLogoutConfirmOpen] = useState(false)
   const { user, isLoading: isAuthLoading, logout } = useAuth()
 
   const { draftText, setDraftText, clearDraft } = useDrafts(activeChatId)
@@ -119,7 +121,7 @@ function App() {
         user={user}
         isAuthLoading={isAuthLoading}
         onSignIn={openAuth}
-        onLogout={handleLogout}
+        onLogout={() => setIsLogoutConfirmOpen(true)}
       />
       <div 
         className={`app-container ${isEmpty ? 'empty-state' : ''}`}
@@ -160,15 +162,25 @@ function App() {
         {!user && !isAuthLoading && <SignInButton onClick={openAuth} />}
         {isAuthOpen && <AuthModal onClose={() => setIsAuthOpen(false)} />}
         {isClearConfirmOpen && (
-          <ConfirmClearModal
-            onClose={() => setIsClearConfirmOpen(false)}
-            onClear={clearGuestChat}
-            onSignIn={() => {
-              setIsClearConfirmOpen(false)
-              setIsAuthOpen(true)
-            }}
-          />
-        )}
+        <ConfirmClearModal
+          onClose={() => setIsClearConfirmOpen(false)}
+          onClear={clearGuestChat}
+          onSignIn={() => {
+            setIsClearConfirmOpen(false)
+            setIsAuthOpen(true)
+          }}
+        />
+      )}
+      {user && isLogoutConfirmOpen && (
+        <ConfirmLogoutModal
+          user={user}
+          onClose={() => setIsLogoutConfirmOpen(false)}
+          onConfirm={async () => {
+            setIsLogoutConfirmOpen(false)
+            await handleLogout()
+          }}
+        />
+      )}
     </div>
   )
 }

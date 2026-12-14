@@ -121,6 +121,83 @@
   gap: 10px;
 }
 
+/* ---------- Logout confirmation ---------- */
+
+.logout-account {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+  padding: 10px 12px;
+  border: 1px solid rgb(58, 58, 58);
+  border-radius: 10px;
+  text-align: left;
+}
+
+.logout-avatar {
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.logout-avatar-fallback {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgb(25, 135, 84);
+  color: rgb(255, 255, 255);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.logout-account-info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.logout-account-name,
+.logout-account-email {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.logout-account-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: rgb(230, 230, 230);
+}
+
+.logout-account-email {
+  font-size: 13px;
+  color: rgb(150, 150, 150);
+}
+
+.modal-btn-light {
+  width: 100%;
+  height: 42px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgb(236, 236, 236);
+  color: rgb(20, 20, 20);
+  border: none;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.modal-btn-light:hover {
+  background-color: rgb(255, 255, 255);
+}
+
 /* ---------- Animations ---------- */
 
 @keyframes modal-fade {

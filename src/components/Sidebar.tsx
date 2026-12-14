@@ -1,7 +1,7 @@
 import { useState, useRef, useCallback, useEffect } from 'react'
 import type { ChatSession } from '../types'
 import type { User } from "../utils/authApi"
-import { IonIcon, IonMenu } from '@ionic/react'
+import { IonIcon } from '@ionic/react'
 import { chatbubbleOutline, personCircleOutline, logOutOutline, chevronDownOutline } from 'ionicons/icons'
 import sidebarIcon from "../assets/sidebar-icon.png"
 import logoIcon from "../assets/logo-white.png"
