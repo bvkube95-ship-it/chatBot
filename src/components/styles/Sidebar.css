@@ -372,7 +372,8 @@ body.sidebar-resizing {
 .sidebar.collapsed:not(.visible) .chat-list-item,
 .sidebar.collapsed:not(.visible) .sidebar-title,
 .sidebar.collapsed:not(.visible) .new-chat-label,
-.sidebar.collapsed:not(.visible) .account-label {
+.sidebar.collapsed:not(.visible) .account-label,
+.sidebar.collapsed:not(.visible) .sidebar-footer::before {
     display: none;
 }
 
@@ -381,7 +382,8 @@ body.sidebar-resizing {
 }
 
 .sidebar.collapsed:not(.visible) .new-chat-btn,
-.sidebar.collapsed:not(.visible) .account-btn {
+.sidebar.collapsed:not(.visible) .account-btn,
+.sidebar.collapsed:not(.visible) .sidebar-footer::before {
     padding-right: calc((var(--btn-size) - var(--account-icon-size)) / 2);
     width: var(--btn-size);
     flex-grow: 0;
