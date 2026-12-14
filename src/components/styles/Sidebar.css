@@ -315,6 +315,17 @@ body.sidebar-resizing .sidebar-slot {
     flex-shrink: 0;
 }
 
+.account-chevron {
+    font-size: 14px;
+    flex-shrink: 0;
+    color: rgb(130, 130, 130);
+    transition: transform 0.15s ease;
+}
+
+.account-btn[aria-expanded="true"] .account-chevron {
+    transform: rotate(180deg);
+}
+
 .sidebar-resize-handle {
     position: absolute;
     top: 0;
@@ -355,6 +366,8 @@ body.sidebar-resizing {
         box-shadow 0.22s ease;
 }
 
+.sidebar.collapsed:not(.visible) .account-label,
+.sidebar.collapsed:not(.visible) .account-chevron,
 .sidebar.collapsed:not(.visible) .chats-span,
 .sidebar.collapsed:not(.visible) .chat-list-item,
 .sidebar.collapsed:not(.visible) .sidebar-title,
@@ -381,6 +394,8 @@ body.sidebar-resizing {
     box-shadow: 4px 0 24px rgba(0, 0, 0, 0.4);
 }
 
+.sidebar.collapsed.visible .account-label,
+.sidebar.collapsed.visible .account-chevron,
 .sidebar.collapsed.visible .chat-list,
 .sidebar.collapsed.visible .sidebar-title,
 .sidebar.collapsed.visible .new-chat-label,
