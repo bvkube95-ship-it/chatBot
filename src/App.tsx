@@ -15,7 +15,7 @@ import Toast from './components/Toast'
 import AuthModal from './components/AuthModal'
 import ConfirmClearModal from './components/ConfirmClearModal'
 import SignInButton from './components/SignInButton'
-import ConfirmLogoutModal from './components/confirmLogoutModal'
+import ConfirmLogoutModal from './components/ConfirmLogoutModal'
 
 import { getRandomGreeting } from './utils/greetings'
 import { fetchChats } from './utils/chatApi'
