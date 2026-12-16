@@ -1,7 +1,9 @@
 {
   "name": "server",
   "version": "1.0.0",
-  "engines": { "node": ">=22.12" },
+  "engines": {
+    "node": ">=22.12"
+  },
   "description": "",
   "main": "index.js",
   "scripts": {
@@ -33,6 +35,7 @@
     "@types/nodemailer": "^8.0.2",
     "prisma": "^5.22.0",
     "ts-node": "^10.9.2",
+    "tsx": "^4.23.16",
     "typescript": "^7.0.2"
   }
 }

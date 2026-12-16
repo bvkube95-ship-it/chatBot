@@ -2,12 +2,14 @@
   "name": "package",
   "private": true,
   "version": "0.0.0",
-  "engines": { "node": ">=22.12" },
+  "engines": {
+    "node": ">=22.12"
+  },
   "type": "module",
   "scripts": {
     "dev": "vite",
     "dev:db": "docker start chatbot-postgres",
-    "dev:server": "tsx watch server/index.ts",
+    "dev:server": "yarn --cwd server dev",
     "dev:all": "yarn dev:db && concurrently -n server,client -c blue,green \"yarn dev:server\" \"yarn dev\"",
     "db:stop": "docker stop chatbot-postgres",
     "build": "tsc -b && vite build",
