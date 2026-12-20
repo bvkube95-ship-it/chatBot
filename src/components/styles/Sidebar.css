@@ -407,6 +407,28 @@ body.sidebar-resizing {
 
 /* ---------- Account: avatar and menu ---------- */
 
+.account-avatar-wrap {
+    position: relative;
+    width: var(--account-icon-size);
+    height: var(--account-icon-size);
+    flex-shrink: 0;
+}
+
+.account-avatar-wrap .account-icon,
+.account-avatar-img {
+    position: absolute;
+    inset: 0;
+}
+
+.account-avatar-img {
+    opacity: 0;
+    transition: opacity 0.15s ease;
+}
+
+.account-avatar-img.loaded {
+    opacity: 1;
+}
+
 .account-avatar {
     width: var(--account-icon-size);
     height: var(--account-icon-size);

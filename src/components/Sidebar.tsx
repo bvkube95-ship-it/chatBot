@@ -35,6 +35,7 @@ function Sidebar({
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const [failedAvatar, setFailedAvatar] = useState<string | null>(null)
   const [isChatsOpen, setIsChatsOpen] = useState(true)
+  const [loadedAvatar, setLoadedAvatar] = useState<string | null>(null)
   const footerRef = useRef<HTMLDivElement>(null)
 
   const sidebarRef = useRef<HTMLDivElement>(null)
@@ -169,6 +170,8 @@ function Sidebar({
     isRail && 'rail',
   ].filter(Boolean).join(' ')
 
+  const hasAvatarImage = !!user && !!avatarUrl && failedAvatar !== avatarUrl
+
   return (
     <div 
       className={`sidebar-slot ${isCollapsed ? 'collapsed' : ''}`} 
@@ -204,8 +207,6 @@ function Sidebar({
           </button>
           <span className="sidebar-title">NYX Assist</span>
         </div>
-
-          
 
         <div className="chat-list">
           <button 
@@ -254,18 +255,20 @@ function Sidebar({
             aria-expanded={user ? isMenuOpen : undefined}
             data-tooltip={isRail ? (user ? 'Account' : 'Sign in') : undefined}
           >
-            {user ? (
-              avatarUrl && failedAvatar !== avatarUrl ? (
+            {hasAvatarImage ? (
+              <span className="account-avatar-wrap">
+                <IonIcon icon={personCircleOutline} className="account-icon" />
                 <img
-                  className="account-avatar"
-                  src={avatarUrl}
+                  className={`account-avatar account-avatar-img ${loadedAvatar === avatarUrl ? 'loaded' : ''}`}
+                  src={avatarUrl!}
                   alt=""
                   referrerPolicy="no-referrer"
+                  onLoad={() => setLoadedAvatar(avatarUrl)}
                   onError={() => setFailedAvatar(avatarUrl)}
                 />
-              ) : (
-                <span className="account-avatar account-avatar-fallback">{initial}</span>
-              )
+              </span>
+            ) : user ? (
+              <span className="account-avatar account-avatar-fallback">{initial}</span>
             ) : (
               <IonIcon icon={personCircleOutline} className="account-icon" />
             )}

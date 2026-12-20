@@ -2,7 +2,7 @@
 
 ## Requirements
 
-- Node.js 24 (client) and 22 (server), pinned in `.nvmrc`
+- Node.js 22
 - Docker (PostgreSQL)
 - [Ollama](https://ollama.com)
 
@@ -59,6 +59,12 @@ From the project root:
 ```bash
 npm install
 npm run dev
+```
+
+Yarn build (starts docker container, vite server and backend)
+
+```bash
+yarn dev:all //
 ```
 
 Runs on `http://localhost:5173`.

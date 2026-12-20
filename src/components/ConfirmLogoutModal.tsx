@@ -30,7 +30,7 @@ function ConfirmLogoutModal({ user, onClose, onConfirm }: ConfirmLogoutModalProp
       <div className="modal" role="dialog" aria-modal="true" aria-labelledby="logout-title">
         <button className="modal-close" onClick={onClose} aria-label="Close">×</button>
 
-        <h2 id="logout-title" className="modal-title">Log out of NYX Assist?</h2>
+        <h2 id="logout-title" className="modal-title logout-modal-title">Log out of NYX Assist?</h2>
 
         <div className="logout-account">
           {user.avatarUrl && !avatarFailed ? (
