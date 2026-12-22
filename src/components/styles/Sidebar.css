@@ -279,6 +279,8 @@ body.sidebar-resizing .sidebar-slot {
     height: 28px;
     pointer-events: none;
     background: linear-gradient(to top, rgba(0, 0, 0, 0.55), transparent);
+    opacity: 0;
+    transition: opacity 0.15s ease;
 }
 
 .account-btn {
@@ -302,6 +304,10 @@ body.sidebar-resizing .sidebar-slot {
     font-family: inherit;
     cursor: pointer;
     transition: background-color 0.1s ease;
+}
+
+.sidebar-footer.has-shadow::before {
+    opacity: 1;
 }
 
 .account-btn:hover {

@@ -36,11 +36,13 @@ function Sidebar({
   const [failedAvatar, setFailedAvatar] = useState<string | null>(null)
   const [isChatsOpen, setIsChatsOpen] = useState(true)
   const [loadedAvatar, setLoadedAvatar] = useState<string | null>(null)
-  const footerRef = useRef<HTMLDivElement>(null)
 
+  const footerRef = useRef<HTMLDivElement>(null)
   const sidebarRef = useRef<HTMLDivElement>(null)
   const widthRef = useRef(DEFAULT_WIDTH)
   const hideTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null)
+  const chatListRef = useRef<HTMLDivElement>(null)
+  const [hasHiddenBelow, setHasHiddenBelow] = useState(false)
 
   /* --------- ACCOUNT MENU --------- */
 
@@ -172,6 +174,31 @@ function Sidebar({
 
   const hasAvatarImage = !!user && !!avatarUrl && failedAvatar !== avatarUrl
 
+  /* --------- SIDEBAR SHADOW ---------*/
+
+  const updateShadow = useCallback(() => {
+    const el = chatListRef.current
+    if (!el) return
+    
+    // Is there any more content below the visible area (with a 1px margin for rounding)
+    setHasHiddenBelow(el.scrollHeight - el.scrollTop - el.clientHeight > 1)
+  }, [])
+
+  // The content or mode of the sidebar has changed
+  useEffect(() => {
+    updateShadow()
+  }, [chats, isCollapsed, isPhantomVisible, width, updateShadow])
+
+  
+  // The size of the list itself (window height) has changed
+  useEffect(() => {
+    const el = chatListRef.current
+    if (!el) return
+    const observer = new ResizeObserver(updateShadow)
+    observer.observe(el)
+    return () => observer.disconnect()
+  }, [updateShadow])
+
   return (
     <div 
       className={`sidebar-slot ${isCollapsed ? 'collapsed' : ''}`} 
@@ -208,7 +235,7 @@ function Sidebar({
           <span className="sidebar-title">NYX Assist</span>
         </div>
 
-        <div className="chat-list">
+        <div className="chat-list" ref={chatListRef} onScroll={updateShadow}>
           <button 
             className="new-chat-btn" 
             onClick={onNewChat}
@@ -237,7 +264,7 @@ function Sidebar({
           ))}
         </div>
 
-        <div className="sidebar-footer" ref={footerRef}>
+        <div className={`sidebar-footer ${hasHiddenBelow ? 'has-shadow' : ''}`} ref={footerRef}>
           {user && isMenuOpen && (
             <div className="account-menu" role="menu">
               <div className="account-menu-email">{user.email}</div>
