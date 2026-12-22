@@ -1,30 +1,35 @@
 .top-signin-btn {
     position: fixed;
-    top: 12px;
-    right: 16px;
+    top: calc((var(--topbar-height) - 35px) / 2);
+    right: 12px;
     z-index: 20;
 
     display: inline-flex;
     align-items: center;
     justify-content: center;
 
-    height: 34px;
-    padding: 20px 16px;
+    height: 35px;
+    padding: 0 14px;
     box-sizing: border-box;
     line-height: 1;
 
-    background-color: rgb(255, 255, 255);
-    color: rgb(0, 0, 0);
+    background-color: transparent;
+    color: rgb(255, 255, 255);
     border: none;
-    border-radius: 20px;
+    border-radius: 14px;
 
     font-family: inherit;
-    font-size: 14px;
+    font-size: 13px;
     font-weight: 600;
     cursor: pointer;
-    transition: background-color 0.1s ease;
+    transition: opacity 0.1s ease;
 }
 
 .top-signin-btn:hover {
-    background-color: rgb(221, 221, 221);
+    opacity: 0.75;
+}
+
+.log-in-icon {
+    font-size: 23px;
+    margin-right: 3px;
 }

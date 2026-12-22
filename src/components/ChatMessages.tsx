@@ -13,7 +13,8 @@ interface ChatMessagesProps {
 }
 
 const BOTTOM_THRESHOLD = 150
-const PIN_TOP_OFFSET = 16
+const TOPBAR_HEIGHT = 40
+const PIN_TOP_OFFSET = TOPBAR_HEIGHT + 16
 // How far from the end of the content the view must be before the "Go down" button appears
 const SCROLL_BUTTON_THRESHOLD = 200
 

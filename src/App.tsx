@@ -64,6 +64,7 @@ function App() {
   }, [user?.id])
 
   const { chatsWithTitles } = useChatTitles(chats, setChats, typingChatIds)
+  const activeTitle = chatsWithTitles.find((c) => c.id === activeChatId)?.title
 
   const { toast, showToast, hideToast } = useToast({
     hideWhen: !isBotTyping,
@@ -127,6 +128,11 @@ function App() {
         className={`app-container ${isEmpty ? 'empty-state' : ''}`}
         style={{ '--input-height': `${inputHeight}px` } as React.CSSProperties}
       >
+        {!isEmpty && (
+          <header className={`topbar ${isGuest ? 'topbar-guest' : ''}`}>
+            <h1 className="topbar-title">{activeTitle}</h1>
+          </header>
+        )}
         {toast && (
           <Toast 
             key={toast.id}

@@ -1,9 +1,5 @@
 :root {
-    --topbar-height: 56px;
-}
-
-.app-container:not(.empty-state) .chat-messages-inner {
-    margin-top: calc(var(--topbar-height) + 25px);
+    --topbar-height: 45px;
 }
 
 body {
@@ -30,9 +26,44 @@ body {
 
 /* ---------- Normal state (messages present) ---------- */
 
-.app-container:not(.empty-state) .chat-messages-container {
+.topbar {
     position: absolute;
     top: 0;
+    left: 0;
+    right: 0;
+    z-index: 10;
+
+    display: flex;
+    align-items: center;
+    height: var(--topbar-height);
+    padding: 0 16px;
+    box-sizing: border-box;
+
+    background-color: rgba(20, 20, 20, 0.75);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.topbar-guest {
+    padding-right: 110px;
+}
+
+.topbar-title {
+    margin: 0;
+    min-width: 0;
+
+    color: rgb(230, 230, 230);
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.app-container:not(.empty-state) .chat-messages-container {
+    position: absolute;
+    top: var(--topbar-height);
     right: 0;
     bottom: 0;
     left: 0;
