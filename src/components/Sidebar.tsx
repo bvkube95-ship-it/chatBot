@@ -43,6 +43,32 @@ function Sidebar({
   const hideTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null)
   const chatListRef = useRef<HTMLDivElement>(null)
   const [hasHiddenBelow, setHasHiddenBelow] = useState(false)
+  const [isScrolled, setIsScrolled] = useState(false)
+
+   /* --------- SIDEBAR SHADOW ---------*/
+
+  const updateShadow = useCallback(() => {
+    const el = chatListRef.current
+    if (!el) return
+    
+    setHasHiddenBelow(el.scrollHeight - el.scrollTop - el.clientHeight > 1)
+    setIsScrolled(el.scrollTop > 0)
+  }, [])
+
+  // The content or mode of the sidebar has changed
+  useEffect(() => {
+    updateShadow()
+  }, [chats, isCollapsed, isPhantomVisible, width, updateShadow])
+
+  
+  // The size of the list itself (window height) has changed
+  useEffect(() => {
+    const el = chatListRef.current
+    if (!el) return
+    const observer = new ResizeObserver(updateShadow)
+    observer.observe(el)
+    return () => observer.disconnect()
+  }, [updateShadow])
 
   /* --------- ACCOUNT MENU --------- */
 
@@ -174,31 +200,6 @@ function Sidebar({
 
   const hasAvatarImage = !!user && !!avatarUrl && failedAvatar !== avatarUrl
 
-  /* --------- SIDEBAR SHADOW ---------*/
-
-  const updateShadow = useCallback(() => {
-    const el = chatListRef.current
-    if (!el) return
-    
-    // Is there any more content below the visible area (with a 1px margin for rounding)
-    setHasHiddenBelow(el.scrollHeight - el.scrollTop - el.clientHeight > 1)
-  }, [])
-
-  // The content or mode of the sidebar has changed
-  useEffect(() => {
-    updateShadow()
-  }, [chats, isCollapsed, isPhantomVisible, width, updateShadow])
-
-  
-  // The size of the list itself (window height) has changed
-  useEffect(() => {
-    const el = chatListRef.current
-    if (!el) return
-    const observer = new ResizeObserver(updateShadow)
-    observer.observe(el)
-    return () => observer.disconnect()
-  }, [updateShadow])
-
   return (
     <div 
       className={`sidebar-slot ${isCollapsed ? 'collapsed' : ''}`} 
@@ -212,7 +213,7 @@ function Sidebar({
         onMouseEnter={isCollapsed ? cancelHide : undefined}
         onMouseLeave={isCollapsed ? scheduleHide : undefined}
       >
-        <div className="sidebar-top-row">
+        <div className={`sidebar-top-row ${isScrolled ? 'is-scrolled' : ''}`}>
           <button
             className="sidebar-toggle-btn"
             onClick={toggleSidebar}

@@ -39,11 +39,31 @@ body.sidebar-resizing .sidebar-slot {
 }
 
 .sidebar-top-row {
+    position: relative;
     display: flex;
     align-items: center;
     gap: 10px;
     height: var(--btn-size);
-    margin-bottom: 24px;
+    margin-bottom: 3px;
+}
+
+.sidebar-top-row::after {
+    content: '';
+    position: absolute;
+    left: calc(var(--sidebar-pad) * -1);
+    right: calc(var(--sidebar-pad) * -1);
+
+    bottom: calc(var(--sidebar-pad) + var(--btn-size) - var(--topbar-height));
+    height: 1px;
+    background-color: rgba(255, 255, 255, 0.08);
+    pointer-events: none;
+
+    opacity: 0;
+    transition: opacity 0.15s ease;
+}
+
+.sidebar-top-row.is-scrolled::after {
+    opacity: 1;
 }
 
 .sidebar-toggle-btn {
@@ -174,6 +194,7 @@ body.sidebar-resizing .sidebar-slot {
 
     margin-right: calc(var(--sidebar-pad) * -1 + 4px);
     padding-right: calc(var(--sidebar-pad) - 4px);
+    padding-top: 24px;
 }
 
 .chat-list::-webkit-scrollbar {
